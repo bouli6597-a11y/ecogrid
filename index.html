@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoGrid Lebanon | Smart Clean Energy Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-logo">⚡</div>
+        <div>
+          <span class="brand-name">EcoGrid<span class="accent">.lb</span></span>
+          <span class="brand-tag">Clean Microgrid Lab</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <span class="status-pill"><span class="pulse-dot"></span> Live Interactive Model</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero container">
+    <div class="hero-text">
+      <div class="eyebrow">RENEWABLE ENERGY &amp; SUSTAINABILITY PROJECT</div>
+      <h1>Powering Homes Without the <span class="gradient-text">Diesel Smoke.</span></h1>
+      <p>Adjust solar panels, wind turbines, and battery storage to see how a Lebanese household transitions from noisy generators to 100% clean energy.</p>
+    </div>
+
+    <!-- Preset Scenario Cards -->
+    <div class="scenario-strip">
+      <button type="button" class="scenario-card" data-preset="diesel">
+        <span class="sc-icon">🏭</span>
+        <div class="sc-info">
+          <strong>Traditional Generator</strong>
+          <span>0 Solar • Heavy Diesel</span>
+        </div>
+      </button>
+
+      <button type="button" class="scenario-card active" data-preset="hybrid">
+        <span class="sc-icon">☀️</span>
+        <div class="sc-info">
+          <strong>Smart Solar Hybrid</strong>
+          <span>8 Panels • 10 kWh Battery</span>
+        </div>
+      </button>
+
+      <button type="button" class="scenario-card" data-preset="offgrid">
+        <span class="sc-icon">🌿</span>
+        <div class="sc-info">
+          <strong>100% Eco Off-Grid</strong>
+          <span>Solar + Wind + Storage</span>
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Bento Dashboard -->
+  <main class="container bento-grid">
+    <!-- Left Column: Interactive Controls -->
+    <aside class="glass-card controls-panel">
+      <div class="panel-title">
+        <h2>🎛️ System Setup</h2>
+        <span class="panel-hint">Drag sliders to test</span>
+      </div>
+
+      <div class="slider-card">
+        <div class="slider-top">
+          <label for="solarPanels">☀️ Solar Panels</label>
+          <span class="mono-badge green" id="solarPanelsVal">8 Panels • 3.6 kW</span>
+        </div>
+        <input type="range" id="solarPanels" min="0" max="24" step="1" value="8" />
+        <div class="slider-scale"><span>0</span><span>12</span><span>24 Panels</span></div>
+      </div>
+
+      <div class="slider-card">
+        <div class="slider-top">
+          <label for="windTurbines">🌬️ Wind Turbines</label>
+          <span class="mono-badge cyan" id="windTurbinesVal">0 Turbines • 0.0 kW</span>
+        </div>
+        <input type="range" id="windTurbines" min="0" max="4" step="1" value="0" />
+        <div class="slider-scale"><span>0</span><span>2</span><span>4 Turbines</span></div>
+      </div>
+
+      <div class="slider-card">
+        <div class="slider-top">
+          <label for="batteryKwh">🔋 Battery Bank</label>
+          <span class="mono-badge purple" id="batteryKwhVal">10 kWh</span>
+        </div>
+        <input type="range" id="batteryKwh" min="0" max="30" step="1" value="10" />
+        <div class="slider-scale"><span>No Battery</span><span>15 kWh</span><span>30 kWh</span></div>
+      </div>
+
+      <div class="slider-card">
+        <div class="slider-top">
+          <label for="dailyLoad">🏠 Daily Home Usage</label>
+          <span class="mono-badge blue" id="dailyLoadVal">18 kWh / day</span>
+        </div>
+        <input type="range" id="dailyLoad" min="6" max="40" step="1" value="18" />
+        <div class="slider-scale"><span>Small Apt</span><span>Family Home</span><span>Villa</span></div>
+      </div>
+
+      <div class="select-grid">
+        <div class="select-box">
+          <label for="buildingType">🏗️ Building Type</label>
+          <select id="buildingType">
+            <option value="house" selected>House / Villa</option>
+            <option value="building">Apartment Building</option>
+          </select>
+        </div>
+
+        <div class="select-box">
+          <label for="seasonSelect">🌤️ Weather Season</label>
+          <select id="seasonSelect">
+            <option value="summer" selected>Summer (Peak Sun)</option>
+            <option value="spring">Spring / Autumn</option>
+            <option value="winter">Winter (Cloudy + Wind)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="select-grid">
+        <div class="select-box">
+          <label for="edlHours">🔌 Public Grid (EDL)</label>
+          <select id="edlHours">
+            <option value="4" selected>4 Hours / Day</option>
+            <option value="8">8 Hours / Day</option>
+            <option value="0">0 Hours (Blackout)</option>
+          </select>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Visuals, Gauges & Live Graph -->
+    <div class="dashboard-right">
+      <!-- Top Row: Live Animated House Canvas + Clean Score Ring -->
+      <div class="top-visual-row">
+        <!-- Animated House & Weather Visualizer -->
+        <div class="glass-card scene-card">
+          <div class="scene-header">
+            <div>
+              <h3>🏡 Live Microgrid Visualizer</h3>
+              <p id="sceneStatusText">Solar panels powering home &amp; charging battery</p>
+            </div>
+            <div class="time-pill" id="sceneHourBadge">12:00 PM</div>
+          </div>
+          <canvas id="houseScene" width="560" height="220"></canvas>
+        </div>
+
+        <!-- Clean Energy Score Gauge -->
+        <div class="glass-card gauge-card">
+          <h3>🌍 Clean Energy Score</h3>
+          <div class="ring-wrapper">
+            <svg class="progress-ring" width="156" height="156">
+              <circle class="ring-bg" cx="78" cy="78" r="64" />
+              <circle class="ring-fill" id="cleanRing" cx="78" cy="78" r="64" />
+            </svg>
+            <div class="ring-center">
+              <strong id="kpiCleanShare">0%</strong>
+              <span>CLEAN POWER</span>
+            </div>
+          </div>
+          <div class="eco-grade" id="ecoGradeBadge">Grade A • Eco Friendly</div>
+        </div>
+      </div>
+
+      <!-- Impact Metrics Strip -->
+      <div class="impact-grid">
+        <div class="glass-card metric-tile">
+          <div class="metric-icon green-bg">🌱</div>
+          <div>
+            <span class="metric-title">CO<sub>2</sub> Prevented / Year</span>
+            <strong class="metric-num" id="kpiCo2Saved">0 kg</strong>
+            <span class="metric-note" id="kpiTreesEq">Equal to 0 trees planted</span>
+          </div>
+        </div>
+
+        <div class="glass-card metric-tile">
+          <div class="metric-icon amber-bg">⛽</div>
+          <div>
+            <span class="metric-title">Diesel Fuel Burned</span>
+            <strong class="metric-num" id="kpiDieselLiters">0.0 L / day</strong>
+            <span class="metric-note" id="kpiDieselKwh">0.0 kWh generator backup</span>
+          </div>
+        </div>
+
+        <div class="glass-card metric-tile">
+          <div class="metric-icon blue-bg">💰</div>
+          <div>
+            <span class="metric-title">Yearly Generator Savings</span>
+            <strong class="metric-num" id="kpiMoneySaved">$0</strong>
+            <span class="metric-note">Saved on private fuel bills</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 24-Hour Interactive Graph -->
+      <div class="glass-card chart-card">
+        <div class="chart-top">
+          <div>
+            <h3>📈 24-Hour Power Flow</h3>
+            <p>Move cursor across any hour to inspect live energy balance</p>
+          </div>
+          <div class="chart-legend">
+            <span><i class="dot green"></i> Renewables</span>
+            <span><i class="dot blue"></i> Home Usage</span>
+            <span><i class="dot purple"></i> Battery %</span>
+            <span><i class="dot red"></i> Diesel</span>
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="powerChart" width="820" height="270"></canvas>
+        </div>
+
+        <!-- Supply Mix Progress Bar -->
+        <div class="mix-section">
+          <div class="mix-bar">
+            <div class="mix-seg green" id="barRenewable" style="width: 60%"></div>
+            <div class="mix-seg blue" id="barEdl" style="width: 20%"></div>
+            <div class="mix-seg red" id="barDiesel" style="width: 20%"></div>
+          </div>
+          <div class="mix-labels">
+            <span id="lblRenewable">☀️ Renewables: 0%</span>
+            <span id="lblEdl">🔌 Public Grid: 0%</span>
+            <span id="lblDiesel">🏭 Diesel: 0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
